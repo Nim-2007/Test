@@ -1,0 +1,5 @@
+const correctPin='2005';const i=[...document.querySelectorAll('.pin')],b=unlockBtn,m=message;
+i.forEach((e,n)=>{e.oninput=()=>{e.value=e.value.replace(/\D/g,'');if(e.value&&n<3)i[n+1].focus()};e.onkeydown=x=>{if(x.key==='Backspace'&&!e.value&&n>0)i[n-1].focus();if(x.key==='Enter')check()}})
+b.onclick=check;function check(){let p=i.map(x=>x.value).join('');if(p===correctPin){lockScreen.style.display='none';loadingScreen.style.display='flex';setTimeout(()=>{loadingScreen.style.display='none';mainPage.style.display='flex'},1800)}else{m.textContent='Wrong PIN';i.forEach(x=>x.value='');i[0].focus()}}
+surpriseBtn.onclick=()=>{finalMessage.style.display='block';for(let c=0;c<35;c++)setTimeout(h,c*120)}
+function h(){let d=document.createElement('div');d.className='heart';d.textContent='🌸';d.style.left=Math.random()*100+'vw';heartContainer.appendChild(d);d.onanimationend=()=>d.remove()}

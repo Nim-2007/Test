@@ -1,0 +1,1 @@
+Add photo.jpg and change correctPin in script.js.
